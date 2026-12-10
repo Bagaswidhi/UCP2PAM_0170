@@ -13,14 +13,30 @@ class EntryViewModel(
     private val repositoryDataHewan: RepositoryDataHewan
 ) : ViewModel() {
 
+    companion object {
+        const val MIN_HARGA = 10_000
+        const val MAX_HARGA = 1_000_000_000
+    }
+
     var uiStateHewan by mutableStateOf(UIStateHewan())
         private set
 
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    private fun cekErrorHarga(hargaText: String): String? {
+        if (hargaText.isBlank()) return null
+        val nominal = hargaText.toLongOrNull() ?: return "Nominal harga terlalu besar"
+        return when {
+            nominal < MIN_HARGA -> "Harga minimal Rp 10.000"
+            nominal > MAX_HARGA -> "Harga maksimal Rp 1.000.000.000"
+            else -> null
+        }
+    }
+
     private fun validasiInput(detail: DetailHewan = uiStateHewan.detailHewan): Boolean {
-        val hargaValid = (detail.harga.toIntOrNull() ?: 0) > 0
+        val nominal = detail.harga.toLongOrNull() ?: 0L
+        val hargaValid = nominal in MIN_HARGA..MAX_HARGA
         return detail.nama.isNotBlank() &&
                 detail.jenis.isNotBlank() &&
                 hargaValid &&
@@ -31,13 +47,14 @@ class EntryViewModel(
         errorMessage = null
         uiStateHewan = UIStateHewan(
             detailHewan = detailHewan,
+            hargaError = cekErrorHarga(detailHewan.harga),
             isEntryValid = validasiInput(detailHewan)
         )
     }
 
     suspend fun simpanHewan(): Boolean {
         if (!validasiInput()) {
-            errorMessage = "Pastikan nama, jenis, dan harga (> 0) terisi benar"
+            errorMessage = "Pastikan nama, jenis, dan harga (Rp 10.000 - Rp 1 Miliar) terisi benar"
             return false
         }
         return try {
