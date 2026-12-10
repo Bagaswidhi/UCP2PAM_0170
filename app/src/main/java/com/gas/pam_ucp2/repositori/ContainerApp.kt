@@ -58,3 +58,12 @@ class DefaultContainerApp(context: Context) : ContainerApp {
         JaringanRepositoryDataHewan(retrofitService)
     }
 }
+
+class AplikasiDataTernak : Application() {
+    lateinit var container: ContainerApp
+
+    override fun onCreate() {
+        super.onCreate()
+        this.container = DefaultContainerApp(this)
+    }
+}
