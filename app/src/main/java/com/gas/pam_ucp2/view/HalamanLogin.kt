@@ -36,12 +36,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gas.pam_ucp2.R
 import com.gas.pam_ucp2.viewmodel.LoginViewModel
 import com.gas.pam_ucp2.viewmodel.PenyediaViewModel
 
@@ -67,31 +69,31 @@ fun HalamanLogin(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(24.dp)
+                .padding(dimensionResource(R.dimen.padding_large))
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
                 imageVector = Icons.Default.Pets,
-                contentDescription = "Logo TernakKU",
+                contentDescription = stringResource(R.string.cd_logo),
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(64.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.icon_logo_size))
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
             Text(
-                text = "TernakKU",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Masuk untuk mengelola katalog hewan ternak",
+                text = stringResource(R.string.subtitle_login),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_extra_large)))
 
             if (uiState.errorMessage != null) {
                 Card(
@@ -100,13 +102,13 @@ fun HalamanLogin(
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp)
+                        .padding(bottom = dimensionResource(R.dimen.padding_regular))
                 ) {
                     Text(
                         text = uiState.errorMessage,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp)
+                        modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))
                     )
                 }
             }
@@ -114,25 +116,27 @@ fun HalamanLogin(
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = { viewModel.updateEmail(it) },
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.label_email)) },
                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
             OutlinedTextField(
                 value = uiState.password,
                 onValueChange = { viewModel.updatePassword(it) },
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.label_password)) },
                 leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
                             imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (passwordVisible) "Sembunyikan password" else "Tampilkan password"
+                            contentDescription = stringResource(
+                                if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password
+                            )
                         )
                     }
                 },
@@ -142,30 +146,33 @@ fun HalamanLogin(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_large)))
 
             Button(
                 onClick = { viewModel.login() },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(dimensionResource(R.dimen.button_height_large))
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
                         color = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp
+                        modifier = Modifier.size(dimensionResource(R.dimen.icon_loading_size)),
+                        strokeWidth = dimensionResource(R.dimen.stroke_loading)
                     )
                 } else {
-                    Text("Masuk", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.btn_login),
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
             TextButton(onClick = onNavigateToRegister) {
-                Text("Belum punya akun? Daftar sekarang")
+                Text(stringResource(R.string.link_to_register))
             }
         }
     }
