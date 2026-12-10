@@ -23,10 +23,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gas.pam_ucp2.R
 import com.gas.pam_ucp2.modeldata.DetailHewan
 import com.gas.pam_ucp2.modeldata.UIStateHewan
 import com.gas.pam_ucp2.uicontroller.route.DestinasiEntry
@@ -47,7 +49,7 @@ fun HalamanEntry(
         modifier = modifier,
         topBar = {
             TernakTopAppBar(
-                title = DestinasiEntry.title,
+                title = stringResource(DestinasiEntry.titleRes),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
@@ -81,8 +83,8 @@ fun EntryHewanBody(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        modifier = modifier.padding(dimensionResource(R.dimen.padding_regular)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_regular))
     ) {
         if (errorMessage != null) {
             Card(
@@ -94,7 +96,7 @@ fun EntryHewanBody(
                 Text(
                     text = errorMessage,
                     color = MaterialTheme.colorScheme.onErrorContainer,
-                    modifier = Modifier.padding(12.dp)
+                    modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
         }
@@ -105,16 +107,19 @@ fun EntryHewanBody(
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
 
         Button(
             onClick = onSaveClick,
             enabled = uiStateHewan.isEntryValid,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
+                .height(dimensionResource(R.dimen.button_height_large))
         ) {
-            Text("Simpan Data", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.btn_save),
+                style = MaterialTheme.typography.titleMedium
+            )
         }
     }
 }
@@ -129,13 +134,13 @@ fun FormInputHewan(
 
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
     ) {
         OutlinedTextField(
             value = detailHewan.nama,
             onValueChange = { onValueChange(detailHewan.copy(nama = it)) },
-            label = { Text("Nama Hewan *") },
-            placeholder = { Text("Contoh: Sapi Limousin A1") },
+            label = { Text(stringResource(R.string.label_nama_hewan)) },
+            placeholder = { Text(stringResource(R.string.placeholder_nama_hewan)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -143,8 +148,8 @@ fun FormInputHewan(
         OutlinedTextField(
             value = detailHewan.jenis,
             onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
-            label = { Text("Jenis Hewan *") },
-            placeholder = { Text("Contoh: Sapi, Kambing, Domba") },
+            label = { Text(stringResource(R.string.label_jenis_hewan)) },
+            placeholder = { Text(stringResource(R.string.placeholder_jenis_hewan)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -152,8 +157,8 @@ fun FormInputHewan(
         OutlinedTextField(
             value = detailHewan.tanggalLahir,
             onValueChange = { onValueChange(detailHewan.copy(tanggalLahir = it)) },
-            label = { Text("Tanggal Lahir (Opsional)") },
-            placeholder = { Text("YYYY-MM-DD (Contoh: 2025-05-15)") },
+            label = { Text(stringResource(R.string.label_tanggal_lahir)) },
+            placeholder = { Text(stringResource(R.string.placeholder_tanggal_lahir)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -161,25 +166,24 @@ fun FormInputHewan(
         OutlinedTextField(
             value = detailHewan.harga,
             onValueChange = { input ->
-                // Hanya menerima angka agar tidak gagal saat konversi ke Int
                 if (input.all { it.isDigit() }) {
                     onValueChange(detailHewan.copy(harga = input))
                 }
             },
-            label = { Text("Harga (Rp) *") },
-            placeholder = { Text("Contoh: 18500000") },
+            label = { Text(stringResource(R.string.label_harga)) },
+            placeholder = { Text(stringResource(R.string.placeholder_harga)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_extra_small))) {
             Text(
-                text = "Status Ketersediaan *",
+                text = stringResource(R.string.label_status_ketersediaan),
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Medium
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))) {
                 opsiStatus.forEach { opsi ->
                     FilterChip(
                         selected = detailHewan.status.equals(opsi, ignoreCase = true),

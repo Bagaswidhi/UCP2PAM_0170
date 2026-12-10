@@ -47,9 +47,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gas.pam_ucp2.R
 import com.gas.pam_ucp2.modeldata.DataHewan
 import com.gas.pam_ucp2.uicontroller.route.DestinasiHome
 import com.gas.pam_ucp2.viewmodel.HomeViewModel
@@ -78,19 +80,19 @@ fun HalamanHome(
         modifier = modifier,
         topBar = {
             TernakTopAppBar(
-                title = DestinasiHome.title,
+                title = stringResource(DestinasiHome.titleRes),
                 canNavigateBack = false,
                 actions = {
                     IconButton(onClick = { viewModel.getSemuaHewan() }) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Muat Ulang"
+                            contentDescription = stringResource(R.string.cd_refresh)
                         )
                     }
                     IconButton(onClick = { showLogoutDialog = true }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Logout,
-                            contentDescription = "Keluar"
+                            contentDescription = stringResource(R.string.cd_logout)
                         )
                     }
                 }
@@ -103,7 +105,7 @@ fun HalamanHome(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Tambah Hewan Ternak"
+                    contentDescription = stringResource(R.string.cd_add_hewan)
                 )
             }
         }
@@ -113,26 +115,34 @@ fun HalamanHome(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            // Kolom Pencarian (Search)
             OutlinedTextField(
                 value = viewModel.searchQuery,
                 onValueChange = { viewModel.onSearchQueryChange(it) },
-                placeholder = { Text("Cari nama atau jenis ternak...") },
+                placeholder = { Text(stringResource(R.string.placeholder_search)) },
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = "Cari")
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = stringResource(R.string.cd_search)
+                    )
                 },
                 trailingIcon = {
                     if (viewModel.searchQuery.isNotEmpty()) {
                         IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Hapus Pencarian")
+                            Icon(
+                                imageVector = Icons.Default.Clear,
+                                contentDescription = stringResource(R.string.cd_clear_search)
+                            )
                         }
                     }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_medium)),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.padding_regular),
+                        vertical = dimensionResource(R.dimen.padding_medium)
+                    )
             )
 
             when (val status = viewModel.statusUiHewan) {
@@ -149,7 +159,7 @@ fun HalamanHome(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(24.dp),
+                            .padding(dimensionResource(R.dimen.padding_large)),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -158,9 +168,9 @@ fun HalamanHome(
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyLarge
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
                         Button(onClick = { viewModel.getSemuaHewan() }) {
-                            Text("Coba Lagi")
+                            Text(stringResource(R.string.btn_retry))
                         }
                     }
                 }
@@ -172,7 +182,7 @@ fun HalamanHome(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "Belum ada data hewan ternak.",
+                                text = stringResource(R.string.empty_hewan),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -180,11 +190,11 @@ fun HalamanHome(
                     } else {
                         LazyColumn(
                             contentPadding = PaddingValues(
-                                start = 16.dp,
-                                end = 16.dp,
-                                bottom = 88.dp
+                                start = dimensionResource(R.dimen.padding_regular),
+                                end = dimensionResource(R.dimen.padding_regular),
+                                bottom = dimensionResource(R.dimen.padding_bottom_fab)
                             ),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
                         ) {
                             items(status.hewan, key = { it.id }) { item ->
                                 KartuHewan(
@@ -200,12 +210,11 @@ fun HalamanHome(
         }
     }
 
-    // Dialog Konfirmasi Logout
     if (showLogoutDialog) {
         AlertDialog(
             onDismissRequest = { showLogoutDialog = false },
-            title = { Text("Konfirmasi Keluar") },
-            text = { Text("Apakah Anda yakin ingin keluar dari akun ini?") },
+            title = { Text(stringResource(R.string.dialog_logout_title)) },
+            text = { Text(stringResource(R.string.dialog_logout_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -213,23 +222,25 @@ fun HalamanHome(
                         viewModel.logout(onLogoutSuccess)
                     }
                 ) {
-                    Text("Keluar", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = stringResource(R.string.action_logout),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showLogoutDialog = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
     }
 
-    // Dialog Konfirmasi Hapus Hewan
     hewanToDelete?.let { hewan ->
         AlertDialog(
             onDismissRequest = { hewanToDelete = null },
-            title = { Text("Hapus Data Ternak") },
-            text = { Text("Yakin ingin menghapus \"${hewan.nama}\" dari katalog?") },
+            title = { Text(stringResource(R.string.dialog_delete_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_message, hewan.nama)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -237,12 +248,15 @@ fun HalamanHome(
                         hewanToDelete = null
                     }
                 ) {
-                    Text("Hapus", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = stringResource(R.string.action_delete),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { hewanToDelete = null }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -262,27 +276,29 @@ fun KartuHewan(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onCardClick() },
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = dimensionResource(R.dimen.card_elevation)
+        )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(dimensionResource(R.dimen.padding_regular)),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 imageVector = Icons.Default.Pets,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(40.dp)
+                modifier = Modifier.size(dimensionResource(R.dimen.icon_card_size))
             )
 
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacer_card_icon)))
 
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
                 ) {
                     Text(
                         text = hewan.nama,
@@ -290,7 +306,7 @@ fun KartuHewan(
                         fontWeight = FontWeight.Bold
                     )
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(dimensionResource(R.dimen.corner_radius_small)),
                         color = if (isTersedia) {
                             MaterialTheme.colorScheme.primaryContainer
                         } else {
@@ -306,21 +322,24 @@ fun KartuHewan(
                             } else {
                                 MaterialTheme.colorScheme.onErrorContainer
                             },
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            modifier = Modifier.padding(
+                                horizontal = dimensionResource(R.dimen.padding_small),
+                                vertical = dimensionResource(R.dimen.padding_tiny)
+                            )
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_extra_small)))
 
                 Text(
-                    text = "Jenis: ${hewan.jenis}",
+                    text = stringResource(R.string.label_jenis_format, hewan.jenis),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Text(
-                    text = formatRupiah(hewan.harga),
+                    text = stringResource(R.string.currency_rupiah_format, formatAngka(hewan.harga)),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
@@ -330,7 +349,7 @@ fun KartuHewan(
             IconButton(onClick = onDeleteClick) {
                 Icon(
                     imageVector = Icons.Default.Delete,
-                    contentDescription = "Hapus ${hewan.nama}",
+                    contentDescription = stringResource(R.string.cd_delete_item, hewan.nama),
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -338,7 +357,7 @@ fun KartuHewan(
     }
 }
 
-fun formatRupiah(nominal: Int): String {
+fun formatAngka(nominal: Int): String {
     val formatter = NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID"))
-    return "Rp ${formatter.format(nominal)}"
+    return formatter.format(nominal)
 }

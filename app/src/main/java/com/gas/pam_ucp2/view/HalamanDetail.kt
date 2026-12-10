@@ -36,9 +36,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gas.pam_ucp2.R
 import com.gas.pam_ucp2.modeldata.DataHewan
 import com.gas.pam_ucp2.uicontroller.route.DestinasiDetail
 import com.gas.pam_ucp2.viewmodel.DetailViewModel
@@ -65,7 +67,7 @@ fun HalamanDetail(
         modifier = modifier,
         topBar = {
             TernakTopAppBar(
-                title = DestinasiDetail.title,
+                title = stringResource(DestinasiDetail.titleRes),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
@@ -79,7 +81,7 @@ fun HalamanDetail(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Edit Hewan"
+                        contentDescription = stringResource(R.string.cd_edit_hewan)
                     )
                 }
             }
@@ -102,7 +104,7 @@ fun HalamanDetail(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
-                        .padding(24.dp),
+                        .padding(dimensionResource(R.dimen.padding_large)),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -110,9 +112,9 @@ fun HalamanDetail(
                         text = status.message,
                         color = MaterialTheme.colorScheme.error
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
                     Button(onClick = { viewModel.getSatuHewan() }) {
-                        Text("Muat Ulang")
+                        Text(stringResource(R.string.btn_reload))
                     }
                 }
             }
@@ -122,9 +124,9 @@ fun HalamanDetail(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(innerPadding)
-                        .padding(16.dp)
+                        .padding(dimensionResource(R.dimen.padding_regular))
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_regular))
                 ) {
                     KartuDetailHewan(hewan = status.hewan)
 
@@ -132,10 +134,10 @@ fun HalamanDetail(
                         onClick = { showDeleteDialog = true },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp)
+                            .height(dimensionResource(R.dimen.button_height_medium))
                     ) {
                         Text(
-                            text = "Hapus Data Ternak",
+                            text = stringResource(R.string.btn_delete_hewan),
                             color = MaterialTheme.colorScheme.error
                         )
                     }
@@ -147,8 +149,8 @@ fun HalamanDetail(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Konfirmasi Hapus") },
-            text = { Text("Apakah Anda yakin ingin menghapus data ternak ini secara permanen?") },
+            title = { Text(stringResource(R.string.dialog_delete_detail_title)) },
+            text = { Text(stringResource(R.string.dialog_delete_detail_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -160,12 +162,15 @@ fun HalamanDetail(
                         }
                     }
                 ) {
-                    Text("Hapus", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = stringResource(R.string.action_delete),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("Batal")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -186,24 +191,37 @@ private fun KartuDetailHewan(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(dimensionResource(R.dimen.padding_regular)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
         ) {
-            BarisDetail(label = "ID Ternak", nilai = "#${hewan.id}")
-            HorizontalDivider()
-            BarisDetail(label = "Nama Hewan", nilai = hewan.nama)
-            HorizontalDivider()
-            BarisDetail(label = "Jenis", nilai = hewan.jenis)
-            HorizontalDivider()
             BarisDetail(
-                label = "Tanggal Lahir",
-                nilai = hewan.tanggalLahir?.ifBlank { "-" } ?: "-"
+                label = stringResource(R.string.detail_id_ternak),
+                nilai = stringResource(R.string.detail_id_format, hewan.id)
             )
             HorizontalDivider()
-            BarisDetail(label = "Harga", nilai = formatRupiah(hewan.harga))
+            BarisDetail(
+                label = stringResource(R.string.detail_nama_hewan),
+                nilai = hewan.nama
+            )
             HorizontalDivider()
             BarisDetail(
-                label = "Status",
+                label = stringResource(R.string.detail_jenis),
+                nilai = hewan.jenis
+            )
+            HorizontalDivider()
+            BarisDetail(
+                label = stringResource(R.string.detail_tanggal_lahir),
+                nilai = hewan.tanggalLahir?.ifBlank { stringResource(R.string.detail_empty_dash) }
+                    ?: stringResource(R.string.detail_empty_dash)
+            )
+            HorizontalDivider()
+            BarisDetail(
+                label = stringResource(R.string.detail_harga),
+                nilai = stringResource(R.string.currency_rupiah_format, formatAngka(hewan.harga))
+            )
+            HorizontalDivider()
+            BarisDetail(
+                label = stringResource(R.string.detail_status),
                 nilai = hewan.status.replaceFirstChar { it.uppercase() }
             )
         }

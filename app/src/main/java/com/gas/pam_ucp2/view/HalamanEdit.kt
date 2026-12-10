@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gas.pam_ucp2.uicontroller.route.DestinasiEdit
 import com.gas.pam_ucp2.viewmodel.EditViewModel
@@ -30,7 +31,7 @@ fun HalamanEdit(
         modifier = modifier,
         topBar = {
             TernakTopAppBar(
-                title = DestinasiEdit.title,
+                title = stringResource(DestinasiEdit.titleRes),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
