@@ -40,3 +40,25 @@ data class UIStateHewan(
     val detailHewan: DetailHewan = DetailHewan(),
     val isEntryValid: Boolean = false
 )
+
+fun DetailHewan.toRequestHewan(): RequestHewan = RequestHewan(
+    nama = nama.trim(),
+    jenis = jenis.trim(),
+    tanggalLahir = tanggalLahir.trim().ifEmpty { null },
+    harga = harga.toIntOrNull() ?: 0,
+    status = status
+)
+
+fun DataHewan.toDetailHewan(): DetailHewan = DetailHewan(
+    id = id,
+    nama = nama,
+    jenis = jenis,
+    tanggalLahir = tanggalLahir ?: "",
+    harga = harga.toString(),
+    status = status
+)
+
+fun DataHewan.toUIStateHewan(isEntryValid: Boolean = false): UIStateHewan = UIStateHewan(
+    detailHewan = this.toDetailHewan(),
+    isEntryValid = isEntryValid
+)
