@@ -1,5 +1,4 @@
 package com.gas.pam_ucp2.modeldata
-
 import com.google.gson.annotations.SerializedName
 
 data class DataHewan(
@@ -38,6 +37,7 @@ data class DetailHewan(
 
 data class UIStateHewan(
     val detailHewan: DetailHewan = DetailHewan(),
+    val hargaError: String? = null,
     val isEntryValid: Boolean = false
 )
 
@@ -53,12 +53,13 @@ fun DataHewan.toDetailHewan(): DetailHewan = DetailHewan(
     id = id,
     nama = nama,
     jenis = jenis,
-    tanggalLahir = tanggalLahir ?: "",
+    tanggalLahir = tanggalLahir?.takeUnless { it == "0000-00-00" } ?: "",
     harga = harga.toString(),
     status = status
 )
 
 fun DataHewan.toUIStateHewan(isEntryValid: Boolean = false): UIStateHewan = UIStateHewan(
     detailHewan = this.toDetailHewan(),
+    hargaError = null,
     isEntryValid = isEntryValid
 )
