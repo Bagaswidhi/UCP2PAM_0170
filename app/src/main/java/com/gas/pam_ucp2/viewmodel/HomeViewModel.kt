@@ -27,25 +27,48 @@ class HomeViewModel(
     var searchQuery by mutableStateOf("")
         private set
 
+    private var daftarHewanAsli: List<DataHewan> = emptyList()
+
     init {
         getSemuaHewan()
     }
 
     fun onSearchQueryChange(query: String) {
         searchQuery = query
-        getSemuaHewan(query)
+        if (statusUiHewan is StatusUiHewan.Success) {
+            terapkanFilter(query)
+        }
     }
 
-    fun getSemuaHewan(query: String = searchQuery) {
-        viewModelScope.launch {
-            statusUiHewan = StatusUiHewan.Loading
-            statusUiHewan = try {
-                val listHewan = repositoryDataHewan.getSemuaHewan(query)
-                StatusUiHewan.Success(listHewan)
-            } catch (e: Exception) {
-                StatusUiHewan.Error(e.message ?: "Terjadi kesalahan saat memuat data")
+    private fun terapkanFilter(query: String) {
+        val kataKunci = query.trim()
+        val hasilFilter = if (kataKunci.isEmpty()) {
+            daftarHewanAsli
+        } else {
+            daftarHewanAsli.filter { hewan ->
+                hewan.nama.contains(kataKunci, ignoreCase = true) ||
+                        hewan.jenis.contains(kataKunci, ignoreCase = true) ||
+                        hewan.status.contains(kataKunci, ignoreCase = true)
             }
         }
+        statusUiHewan = StatusUiHewan.Success(hasilFilter)
+    }
+
+    fun getSemuaHewan() {
+        viewModelScope.launch {
+            statusUiHewan = StatusUiHewan.Loading
+            try {
+                daftarHewanAsli = repositoryDataHewan.getSemuaHewan()
+                terapkanFilter(searchQuery)
+            } catch (e: Exception) {
+                statusUiHewan = StatusUiHewan.Error(e.message ?: "Terjadi kesalahan saat memuat data")
+            }
+        }
+    }
+
+    fun refreshDanResetSearch() {
+        searchQuery = ""
+        getSemuaHewan()
     }
 
     fun hapusHewan(id: Int) {

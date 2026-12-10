@@ -83,7 +83,7 @@ fun HalamanHome(
                 title = stringResource(DestinasiHome.titleRes),
                 canNavigateBack = false,
                 actions = {
-                    IconButton(onClick = { viewModel.getSemuaHewan() }) {
+                    IconButton(onClick = { viewModel.refreshDanResetSearch() }) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = stringResource(R.string.cd_refresh)
@@ -182,7 +182,11 @@ fun HalamanHome(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = stringResource(R.string.empty_hewan),
+                                text = if (viewModel.searchQuery.isNotBlank()) {
+                                    stringResource(R.string.empty_search_hewan, viewModel.searchQuery)
+                                } else {
+                                    stringResource(R.string.empty_hewan)
+                                },
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
