@@ -18,8 +18,6 @@ class EditViewModel(
     private val repositoryDataHewan: RepositoryDataHewan
 ) : ViewModel() {
 
-    private val hewanId: Int = checkNotNull(savedStateHandle[HEWAN_ID_ARG])
-
     var uiStateHewan by mutableStateOf(UIStateHewan())
         private set
 
@@ -29,12 +27,18 @@ class EditViewModel(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    private val hewanId: Int = checkNotNull(savedStateHandle[HEWAN_ID_ARG])
+
     init {
         viewModelScope.launch {
             isLoading = true
             try {
                 val data = repositoryDataHewan.getSatuHewan(hewanId)
-                uiStateHewan = data.toUIStateHewan(isEntryValid = true)
+                val initialState = data.toUIStateHewan()
+                uiStateHewan = initialState.copy(
+                    hargaError = cekErrorHarga(initialState.detailHewan.harga),
+                    isEntryValid = validasiInput(initialState.detailHewan)
+                )
             } catch (e: Exception) {
                 errorMessage = e.message ?: "Gagal memuat data untuk diedit"
             } finally {
@@ -43,8 +47,19 @@ class EditViewModel(
         }
     }
 
+    private fun cekErrorHarga(hargaText: String): String? {
+        if (hargaText.isBlank()) return null
+        val nominal = hargaText.toLongOrNull() ?: return "Nominal harga terlalu besar"
+        return when {
+            nominal < EntryViewModel.MIN_HARGA -> "Harga minimal Rp 10.000"
+            nominal > EntryViewModel.MAX_HARGA -> "Harga maksimal Rp 1.000.000.000"
+            else -> null
+        }
+    }
+
     private fun validasiInput(detail: DetailHewan = uiStateHewan.detailHewan): Boolean {
-        val hargaValid = (detail.harga.toIntOrNull() ?: 0) > 0
+        val nominal = detail.harga.toLongOrNull() ?: 0L
+        val hargaValid = nominal in EntryViewModel.MIN_HARGA..EntryViewModel.MAX_HARGA
         return detail.nama.isNotBlank() &&
                 detail.jenis.isNotBlank() &&
                 hargaValid &&
@@ -55,13 +70,14 @@ class EditViewModel(
         errorMessage = null
         uiStateHewan = UIStateHewan(
             detailHewan = detailHewan,
+            hargaError = cekErrorHarga(detailHewan.harga),
             isEntryValid = validasiInput(detailHewan)
         )
     }
 
     suspend fun updateHewan(): Boolean {
         if (!validasiInput()) {
-            errorMessage = "Pastikan nama, jenis, dan harga (> 0) terisi benar"
+            errorMessage = "Pastikan nama, jenis, dan harga (Rp 10.000 - Rp 1 Miliar) terisi benar"
             return false
         }
         return try {
