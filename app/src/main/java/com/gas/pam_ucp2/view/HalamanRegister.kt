@@ -37,11 +37,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.gas.pam_ucp2.R
 import com.gas.pam_ucp2.uicontroller.route.DestinasiRegister
 import com.gas.pam_ucp2.viewmodel.PenyediaViewModel
 import com.gas.pam_ucp2.viewmodel.RegisterViewModel
@@ -68,7 +70,7 @@ fun HalamanRegister(
         modifier = modifier,
         topBar = {
             TernakTopAppBar(
-                title = DestinasiRegister.title,
+                title = stringResource(DestinasiRegister.titleRes),
                 canNavigateBack = true,
                 navigateUp = navigateBack
             )
@@ -78,7 +80,7 @@ fun HalamanRegister(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(24.dp)
+                .padding(dimensionResource(R.dimen.padding_large))
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -90,13 +92,13 @@ fun HalamanRegister(
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp)
+                        .padding(bottom = dimensionResource(R.dimen.padding_regular))
                 ) {
                     Text(
                         text = uiState.errorMessage,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp)
+                        modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))
                     )
                 }
             }
@@ -104,37 +106,57 @@ fun HalamanRegister(
             OutlinedTextField(
                 value = uiState.username,
                 onValueChange = { viewModel.updateUsername(it) },
-                label = { Text("Username") },
+                label = { Text(stringResource(R.string.label_username)) },
                 leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                isError = uiState.usernameError != null,
+                supportingText = {
+                    uiState.usernameError?.let { error ->
+                        Text(text = error, color = MaterialTheme.colorScheme.error)
+                    }
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
 
             OutlinedTextField(
                 value = uiState.email,
                 onValueChange = { viewModel.updateEmail(it) },
-                label = { Text("Email") },
+                label = { Text(stringResource(R.string.label_email)) },
                 leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
+                isError = uiState.emailError != null,
+                supportingText = {
+                    uiState.emailError?.let { error ->
+                        Text(text = error, color = MaterialTheme.colorScheme.error)
+                    }
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
 
             OutlinedTextField(
                 value = uiState.password,
                 onValueChange = { viewModel.updatePassword(it) },
-                label = { Text("Password") },
+                label = { Text(stringResource(R.string.label_password)) },
                 leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
                             imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = null
+                            contentDescription = stringResource(
+                                if (passwordVisible) R.string.cd_hide_password else R.string.cd_show_password
+                            )
                         )
+                    }
+                },
+                isError = uiState.passwordError != null,
+                supportingText = {
+                    uiState.passwordError?.let { error ->
+                        Text(text = error, color = MaterialTheme.colorScheme.error)
                     }
                 },
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
@@ -143,30 +165,33 @@ fun HalamanRegister(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_large)))
 
             Button(
                 onClick = { viewModel.register() },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(dimensionResource(R.dimen.button_height_large))
             ) {
                 if (uiState.isLoading) {
                     CircularProgressIndicator(
                         color = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp
+                        modifier = Modifier.size(dimensionResource(R.dimen.icon_loading_size)),
+                        strokeWidth = dimensionResource(R.dimen.stroke_loading)
                     )
                 } else {
-                    Text("Daftar", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.btn_register),
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_medium)))
 
             TextButton(onClick = navigateBack) {
-                Text("Sudah punya akun? Masuk di sini")
+                Text(stringResource(R.string.link_to_login))
             }
         }
     }
