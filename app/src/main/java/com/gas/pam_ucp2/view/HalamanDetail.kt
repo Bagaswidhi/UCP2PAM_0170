@@ -172,3 +172,62 @@ fun HalamanDetail(
     }
 }
 
+@Composable
+private fun KartuDetailHewan(
+    hewan: DataHewan,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            BarisDetail(label = "ID Ternak", nilai = "#${hewan.id}")
+            HorizontalDivider()
+            BarisDetail(label = "Nama Hewan", nilai = hewan.nama)
+            HorizontalDivider()
+            BarisDetail(label = "Jenis", nilai = hewan.jenis)
+            HorizontalDivider()
+            BarisDetail(
+                label = "Tanggal Lahir",
+                nilai = hewan.tanggalLahir?.ifBlank { "-" } ?: "-"
+            )
+            HorizontalDivider()
+            BarisDetail(label = "Harga", nilai = formatRupiah(hewan.harga))
+            HorizontalDivider()
+            BarisDetail(
+                label = "Status",
+                nilai = hewan.status.replaceFirstChar { it.uppercase() }
+            )
+        }
+    }
+}
+
+@Composable
+private fun BarisDetail(
+    label: String,
+    nilai: String
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = nilai,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
