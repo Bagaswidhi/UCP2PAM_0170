@@ -1,3 +1,73 @@
 <resources>
     <string name="app_name">PAM_UCP2</string>
+        <!-- Judul Halaman (Destinasi Navigasi) -->
+        <string name="title_login">Masuk TernakKU</string>
+        <string name="title_register">Daftar Akun</string>
+        <string name="title_home">Katalog TernakKU</string>
+        <string name="title_entry">Tambah Hewan Ternak</string>
+        <string name="title_detail">Detail Hewan Ternak</string>
+        <string name="title_edit">Edit Hewan Ternak</string>
+
+        <!-- Content Description (Aksesibilitas Ikon) -->
+        <string name="cd_back">Kembali</string>
+        <string name="cd_logo">Logo TernakKU</string>
+        <string name="cd_hide_password">Sembunyikan password</string>
+        <string name="cd_show_password">Tampilkan password</string>
+        <string name="cd_refresh">Muat Ulang</string>
+        <string name="cd_logout">Keluar</string>
+        <string name="cd_add_hewan">Tambah Hewan Ternak</string>
+        <string name="cd_search">Cari</string>
+        <string name="cd_clear_search">Hapus Pencarian</string>
+        <string name="cd_delete_item">Hapus %1$s</string>
+        <string name="cd_edit_hewan">Edit Hewan</string>
+
+        <!-- Halaman Login & Register -->
+        <string name="subtitle_login">Masuk untuk mengelola katalog hewan ternak</string>
+        <string name="label_username">Username</string>
+        <string name="label_email">Email</string>
+        <string name="label_password">Password</string>
+        <string name="btn_login">Masuk</string>
+        <string name="btn_register">Daftar</string>
+        <string name="link_to_register">Belum punya akun? Daftar sekarang</string>
+        <string name="link_to_login">Sudah punya akun? Masuk di sini</string>
+
+        <!-- Halaman Home & Dialog -->
+        <string name="placeholder_search">Cari nama atau jenis ternak…</string>
+        <string name="btn_retry">Coba Lagi</string>
+        <string name="btn_reload">Muat Ulang</string>
+        <string name="empty_hewan">Belum ada data hewan ternak.</string>
+        <string name="label_jenis_format">Jenis: %1$s</string>
+        <string name="currency_rupiah_format">Rp %1$s</string>
+        <string name="dialog_logout_title">Konfirmasi Keluar</string>
+        <string name="dialog_logout_message">Apakah Anda yakin ingin keluar dari akun ini?</string>
+        <string name="action_logout">Keluar</string>
+        <string name="action_cancel">Batal</string>
+        <string name="dialog_delete_title">Hapus Data Ternak</string>
+        <string name="dialog_delete_message">Yakin ingin menghapus \"%1$s\" dari katalog?</string>
+        <string name="action_delete">Hapus</string>
+
+        <!-- Form Entry & Edit Hewan -->
+        <string name="btn_save">Simpan Data</string>
+        <string name="label_nama_hewan">Nama Hewan *</string>
+        <string name="placeholder_nama_hewan">Contoh: Sapi Limousin A1</string>
+        <string name="label_jenis_hewan">Jenis Hewan *</string>
+        <string name="placeholder_jenis_hewan">Contoh: Sapi, Kambing, Domba</string>
+        <string name="label_tanggal_lahir">Tanggal Lahir (Opsional)</string>
+        <string name="placeholder_tanggal_lahir">YYYY-MM-DD (Contoh: 2025-05-15)</string>
+        <string name="label_harga">Harga (Rp) *</string>
+        <string name="placeholder_harga">Contoh: 18500000</string>
+        <string name="label_status_ketersediaan">Status Ketersediaan *</string>
+
+        <!-- Halaman Detail Hewan -->
+        <string name="btn_delete_hewan">Hapus Data Ternak</string>
+        <string name="dialog_delete_detail_title">Konfirmasi Hapus</string>
+        <string name="dialog_delete_detail_message">Apakah Anda yakin ingin menghapus data ternak ini secara permanen?</string>
+        <string name="detail_id_ternak">ID Ternak</string>
+        <string name="detail_id_format">#%1$d</string>
+        <string name="detail_nama_hewan">Nama Hewan</string>
+        <string name="detail_jenis">Jenis</string>
+        <string name="detail_tanggal_lahir">Tanggal Lahir</string>
+        <string name="detail_empty_dash">-</string>
+        <string name="detail_harga">Harga</string>
+        <string name="detail_status">Status</string>
 </resources>
