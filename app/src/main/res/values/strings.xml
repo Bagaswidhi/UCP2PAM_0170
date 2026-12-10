@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">PAM_UCP2</string>
+    <string name="app_name">TernakKU</string>
         <!-- Judul Halaman (Destinasi Navigasi) -->
         <string name="title_login">Masuk TernakKU</string>
         <string name="title_register">Daftar Akun</string>
